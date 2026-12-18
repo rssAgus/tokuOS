@@ -7,11 +7,12 @@ in
   fonts.packages = with pkgs; [
     nerd-fonts.fira-code
     nerd-fonts.ubuntu
+    # Nerd icons as a fallback font, instead of patching SF Mono locally (sf-mono-nerd takes ages to build)
+    nerd-fonts.symbols-only
 
     ### macOS fonts: SF Pro (UI), SF Mono (terminal/code), New York (serif)
     apple.sf-pro
     apple.sf-mono
-    apple.sf-mono-nerd
     apple.ny
 
     ### Fallbacks so emoji / CJK look like macOS as much as possible
@@ -36,7 +37,7 @@ in
     defaultFonts = {
       sansSerif = [ "SF Pro Text" "SF Pro Display" "Inter" "Noto Sans" ];
       serif = [ "New York Small" "Noto Serif" ];
-      monospace = [ "SF Mono" "SFMono Nerd Font" "FiraCode Nerd Font" ];
+      monospace = [ "SF Mono" "Symbols Nerd Font Mono" "FiraCode Nerd Font" ];
       emoji = [ "Noto Color Emoji" ];
     };
   };

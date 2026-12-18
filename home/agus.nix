@@ -184,7 +184,7 @@ in
         dynamic_title = true;
       };
       font = {
-        normal.family = "SFMono Nerd Font";
+        normal.family = "SF Mono";   # icons come from "Symbols Nerd Font Mono" via fontconfig
         size = 12;
       };
       cursor.style = { shape = "Beam"; blinking = "On"; };
