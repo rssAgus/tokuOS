@@ -1,1 +1,4 @@
 hardware-configuration.nix
+# build-vm outputs
+result*
+*.qcow2
