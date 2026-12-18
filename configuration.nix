@@ -7,6 +7,7 @@
     ./system/de.nix
     ./system/fonts.nix
     ./system/apps.nix
+    ./system/macos.nix
   ];
 
   ### Bootloader conf
@@ -44,6 +45,19 @@
       governor = "performance";
       turbo = "auto";
     };
+  };
+
+  ### Only used by `nixos-rebuild build-vm` / `.#...config.system.build.vm` to preview the rice.
+  ### Doesn't touch the real install.
+  virtualisation.vmVariant = {
+    virtualisation = {
+      memorySize = 4096;
+      cores = 4;
+      diskSize = 8192;
+      # niri needs a GPU: virtio with OpenGL passthrough
+      qemu.options = [ "-device virtio-vga-gl" "-display gtk,gl=on" ];
+    };
+    users.users.agus.initialPassword = "test";
   };
 
   system.stateVersion = "25.11";
